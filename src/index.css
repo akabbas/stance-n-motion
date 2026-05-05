@@ -1,0 +1,108 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-display: 'Bebas Neue', Impact, system-ui, sans-serif;
+  --font-ui: 'Montserrat', system-ui, sans-serif;
+  --color-blood: #cc0000;
+  --color-gold: #d4af37;
+}
+
+html {
+  color-scheme: dark;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  font-family: var(--font-ui);
+  background: #0a0a0a;
+  color: #e8e8e8;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Focus visibility — matches blood-red accent on carbon background */
+:focus-visible {
+  outline: 2px solid rgba(204, 0, 0, 0.9);
+  outline-offset: 2px;
+}
+
+:focus:not(:focus-visible) {
+  outline: none;
+}
+
+#root {
+  min-height: 100dvh;
+}
+
+@keyframes pulse-red {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.92;
+  }
+}
+
+@keyframes pulse-gold {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.9;
+  }
+}
+
+@keyframes flash-border {
+  0% {
+    box-shadow: 0 0 0 0 rgba(204, 0, 0, 0.6);
+  }
+  100% {
+    box-shadow: 0 0 0 12px rgba(204, 0, 0, 0);
+  }
+}
+
+.animate-phase-hold {
+  animation: pulse-red 2.2s ease-in-out infinite;
+}
+
+.animate-phase-move {
+  animation: pulse-gold 1.8s ease-in-out infinite;
+}
+
+.flash-transition {
+  animation: flash-border 0.45s ease-out 1;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-ui {
+  font-family: var(--font-ui);
+}
+
+.bg-carbon {
+  background-color: #0a0a0a;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+    radial-gradient(ellipse 120% 80% at 50% -20%, rgba(204, 0, 0, 0.12), transparent 50%);
+  background-size:
+    24px 24px,
+    24px 24px,
+    100% 100%;
+}
+
+.text-glow-red {
+  text-shadow:
+    0 0 20px rgba(204, 0, 0, 0.85),
+    0 0 40px rgba(204, 0, 0, 0.35);
+}
+
+.text-glow-gold {
+  text-shadow:
+    0 0 20px rgba(212, 175, 55, 0.75),
+    0 0 36px rgba(212, 175, 55, 0.3);
+}
