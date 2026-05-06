@@ -10,7 +10,12 @@ import type { AppSettings, CueEvent } from '../types'
 type QueueTask = () => Promise<void>
 
 function pickSessionEndLine(): string {
-  const lines = ['Good work', 'Nice session', 'Stay sharp', 'Time']
+  const lines = [
+    'That is the round.',
+    'Solid work.',
+    'Stay clean on the next one.',
+    'Time.',
+  ]
   return lines[Math.floor(Math.random() * lines.length)]!
 }
 

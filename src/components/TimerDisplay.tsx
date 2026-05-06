@@ -17,13 +17,13 @@ function formatRemaining(ms: number): string {
 }
 
 function phaseLabel(s: TimerSnapshot): string {
-  if (s.status === 'complete') return 'WORKOUT COMPLETE'
+  if (s.status === 'complete') return 'DRILL COMPLETE'
   if (s.status === 'idle') return 'READY'
   if (s.workPhase === 'prep') return 'GET SET'
   if (s.workPhase === 'hold') return 'HOLD STANCE'
-  if (s.workPhase === 'move') return 'MOVE / TRANSITION'
+  if (s.workPhase === 'move') return 'MOVE'
   if (s.workPhase === 'break') return 'MAT RESET'
-  return '—'
+  return 'READY'
 }
 
 function phaseClass(s: TimerSnapshot): string {
@@ -179,7 +179,7 @@ export function TimerDisplay({
             </p>
             {(snapshot.status === 'running' || snapshot.status === 'paused') && (
               <p className="mt-2 font-ui text-sm text-white/50 md:text-base">
-                This phase · {formatRemaining(snapshot.remainingMs)}
+                This phase: {formatRemaining(snapshot.remainingMs)}
               </p>
             )}
           </div>
@@ -198,13 +198,14 @@ export function TimerDisplay({
               <span className="font-semibold tabular-nums text-white/90">
                 {snapshot.roundsThisSession}
               </span>
-              <span className="text-white/40"> · </span>
-              <span className="text-white/50">All-time</span>{' '}
+              <span className="text-white/40"> / </span>
+              <span className="text-white/50">Total on device</span>{' '}
               <span className="tabular-nums text-white/70">{lifetimeRounds}</span>
             </p>
             {snapshot.status === 'complete' && (
               <p className="mt-1 text-white/45">
-                Counts each full hold plus move. Stored on this device only.
+                One round is a full hold plus move. Count lives in this browser
+                only.
               </p>
             )}
           </div>
@@ -212,7 +213,7 @@ export function TimerDisplay({
 
         {snapshot.status === 'idle' && lifetimeRounds > 0 && (
           <p className="max-w-md text-center font-ui text-xs text-white/40">
-            All-time rounds on this device:{' '}
+            Total rounds on this device:{' '}
             <span className="tabular-nums text-white/55">{lifetimeRounds}</span>
           </p>
         )}
@@ -228,18 +229,18 @@ export function TimerDisplay({
             >
               {tier === 'soft' && (
                 <>
-                  About{' '}
-                  <span className="font-semibold text-white/85">7+ minutes</span> of
-                  drilling: legs stack fatigue fast. Ease the pace, shorter steps,
-                  and prioritize clean stance.
+                  Past{' '}
+                  <span className="font-semibold text-white/85">about seven minutes</span>{' '}
+                  of hard drilling your legs start to stack junk miles. Slow the
+                  feet, shorten the steps, protect the stance shape.
                 </>
               )}
               {tier === 'strong' && (
                 <>
                   Past roughly{' '}
-                  <span className="font-semibold text-amber-100/95">10 minutes</span>{' '}
-                  of stance work, returns drop off — grinding does not build better
-                  movement. Stay sharp: fewer reps, more attention, or call it.
+                  <span className="font-semibold text-amber-100/95">ten minutes</span>{' '}
+                  here, more grind rarely buys cleaner movement. Fewer reps, more
+                  focus, or shut it down on a win.
                 </>
               )}
             </div>

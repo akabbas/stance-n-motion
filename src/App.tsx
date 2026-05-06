@@ -83,15 +83,15 @@ export default function App() {
   const drillText = useMemo(() => {
     if (!settings.showDrills) return '\u00a0'
     if (snapshot.status !== 'running' || !snapshot.workPhase) {
-      return '—'
+      return '…'
     }
     if (snapshot.workPhase === 'prep') {
-      return 'Get set — after the beep you’ll hear the technique name'
+      return 'Get set. After the beep you get the technique name.'
     }
     if (snapshot.techniqueLabel) {
       return snapshot.techniqueLabel
     }
-    return '—'
+    return '…'
   }, [settings.showDrills, snapshot.status, snapshot.workPhase, snapshot.techniqueLabel])
 
   const onStart = useCallback(async () => {
@@ -131,10 +131,10 @@ export default function App() {
     <div className="bg-carbon min-h-dvh px-3 pb-16 pt-6 md:px-8 md:pt-10">
       <header className="mx-auto mb-8 max-w-3xl border-b border-red-800/40 pb-6 text-center">
         <p className="font-ui text-xs font-semibold uppercase tracking-[0.35em] text-red-500/90">
-          BJJ · stance &amp; motion
+          Brazilian jiu-jitsu · drilling timer
         </p>
         <h1 className="font-display text-4xl tracking-wide text-white drop-shadow-[0_0_24px_rgba(204,0,0,0.35)] md:text-5xl">
-          STANCE &amp; MOTION DRILLER
+          STANCE N MOTION
         </h1>
       </header>
 

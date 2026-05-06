@@ -1,9 +1,9 @@
 /**
- * Coaching notes: stance in motion (session reminders).
+ * Short reminders shown while you set up the round.
  */
 export const STANCE_IN_MOTION_LINES: readonly string[] = [
-  'Start in your stance: knees bent, hands down, protecting your legs.',
-  'Move with a purpose — get an angle or find an imaginary opening; don’t move just to move.',
-  'Stay off the train tracks — don’t give straight, predictable lines.',
-  'Circle — break off the rails and hunt new angles instead of marching back and forth.',
+  'Open in your stance: knees bent, hands low, legs protected.',
+  'Every step should buy an angle or a lane. If you are shuffling for nothing, reset.',
+  'Straight lines are easy to read. Circle, cut, and force them to chase.',
+  'Hunt new arcs instead of marching the same east-west groove.',
 ]

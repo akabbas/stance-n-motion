@@ -13,7 +13,7 @@ export interface AppSettings {
    * do not count toward this).
    */
   sessionDurationMin: number
-  /** Short mat reset between work blocks — random in [min, max] seconds */
+  /** Short mat reset between work blocks; length is random between min and max seconds */
   breakMinSec: number
   breakMaxSec: number
   /**
@@ -74,9 +74,9 @@ export interface TimerSnapshot {
   techniqueLabel: string | null
 }
 
-/** ~7 min of actual drilling: quality zone before legs accumulate fatigue */
+/** About seven minutes of drilling: quality window before fatigue stacks */
 export const DRILL_SWEET_SPOT_MS = 7 * 60 * 1000
-/** ~10 min: past here, diminishing returns — ease up and prioritize form */
+/** About ten minutes in: dial back before the reps turn sloppy */
 export const DRILL_DIMINISHING_MS = 10 * 60 * 1000
 
 export type CueEvent =

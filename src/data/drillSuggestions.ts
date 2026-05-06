@@ -1,12 +1,6 @@
 /**
- * Stance & motion cues for wrestling-influenced BJJ drilling.
- *
- * Weights reflect how often these show up in typical stance / handfight /
- * defense curricula (not competition statistics): sprawl is the default answer
- * to leg attacks; shots and snapdowns are repeated constantly in chains;
- * downblocks are common defensive patterns; knee sprawls are a taught
- * variation; Pepsi (both hands down, full spin) is less universal in
- * published syllabi so it appears less often but stays in the pool.
+ * Stance and motion cues for wrestling-influenced BJJ drilling.
+ * Weights follow typical stance and handfight class time, not medal counts.
  */
 export type WeightedDrill = {
   id: string
@@ -31,45 +25,45 @@ export type DrillSelection =
       displayLabel: string
     }
 
-/** ~10%: chain two movements — hold phase = first, move phase = second */
+/** ~10%: chain two movements: hold phase is first technique, move phase is second */
 const COMBO_CHANCE = 0.1
 
 export const WEIGHTED_DRILLS: readonly WeightedDrill[] = [
   {
     id: 'sprawl',
     shortName: 'Sprawl',
-    label: 'Sprawl — hips back, chest down, classic sprawl',
+    label: 'Sprawl: hips back, chest down, hit the classic shape',
     weight: 26,
   },
   {
     id: 'shot',
     shortName: 'Shot',
-    label: 'Shot — level change, penetrate (shadow finish)',
+    label: 'Shot: level change, penetrate, shadow finish',
     weight: 22,
   },
   {
     id: 'snapdown',
     shortName: 'Snapdown',
-    label: 'Snapdown — break posture, chin to chest',
+    label: 'Snapdown: break posture, chin toward chest',
     weight: 18,
   },
   {
     id: 'downblock',
     shortName: 'Downblock',
-    label: 'Downblock — parry / block the shot entry',
+    label: 'Downblock: parry or block the shot entry',
     weight: 15,
   },
   {
     id: 'knee_sprawl',
     shortName: 'Knee sprawl',
-    label: 'Knee sprawl — knees heavy, hips through',
+    label: 'Knee sprawl: heavy knees, hips through',
     weight: 12,
   },
   {
     id: 'pepsi',
     shortName: 'Pepsi',
     label:
-      'Pepsi — both hands to the mat under you (not one foot like a downhook); spin 180° with your head',
+      'Pepsi: both hands post on the mat under you (not a one-foot downhook); spin 180° leading with your head',
     weight: 7,
   },
 ] as const
@@ -97,6 +91,6 @@ export function pickDrillSelection(): DrillSelection {
   for (let i = 0; i < 14 && move.shortName === hold.shortName; i++) {
     move = pickWeightedDrillMeta()
   }
-  const displayLabel = `Combo — ${hold.shortName} (hold), then ${move.shortName} (move)`
+  const displayLabel = `Combo: ${hold.shortName} on the hold, ${move.shortName} on the move`
   return { kind: 'combo', hold, move, displayLabel }
 }

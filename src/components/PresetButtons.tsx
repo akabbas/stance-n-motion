@@ -5,7 +5,7 @@ const PRESETS: {
   patch: Partial<AppSettings>
 }[] = [
   {
-    label: 'Competition prep',
+    label: 'Event pace',
     patch: {
       mode: 'random',
       randomMin: 4,
@@ -15,7 +15,7 @@ const PRESETS: {
     },
   },
   {
-    label: 'Cardio burn',
+    label: 'Hard tempo',
     patch: {
       mode: 'fixed',
       fixedHold: 3,
@@ -24,7 +24,7 @@ const PRESETS: {
     },
   },
   {
-    label: 'Reaction drill',
+    label: 'Hands live',
     patch: {
       mode: 'random',
       randomMin: 2,

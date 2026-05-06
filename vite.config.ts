@@ -3,11 +3,15 @@ import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 import { VitePWA } from 'vite-plugin-pwa'
 
+const repoPagesBase =
+  typeof process.env.VITE_BASE_PATH === 'string' && process.env.VITE_BASE_PATH.length > 0
+    ? process.env.VITE_BASE_PATH
+    : null
+
 export default defineConfig(({ command }) => ({
-  // Production / Electron: relative paths so loadFile(dist/index.html) resolves assets.
-  // Same relative base works when the built site is served from an HTTPS origin root.
-  // For subdirectory hosting (e.g. GitHub Pages project sites), set base to `/repo-name/`.
-  base: command === 'build' ? './' : '/',
+  // Default production base is `./` so Electron `loadFile(dist/index.html)` resolves assets.
+  // For GitHub Pages project sites, CI sets `VITE_BASE_PATH` (e.g. `/stance-n-motion/`).
+  base: command === 'build' ? (repoPagesBase ?? './') : '/',
   plugins: [
     react(),
     tailwindcss(),
@@ -16,9 +20,9 @@ export default defineConfig(({ command }) => ({
       injectRegister: 'auto',
       includeAssets: ['favicon.svg', 'icons.svg'],
       manifest: {
-        name: 'Stance & Motion Driller',
+        name: 'Stance N Motion',
         short_name: 'Stance N Motion',
-        description: 'BJJ stance and motion drilling timer',
+        description: 'BJJ stance drilling timer with voice cues and local session stats',
         theme_color: '#0a0a0a',
         background_color: '#0a0a0a',
         display: 'standalone',

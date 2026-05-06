@@ -31,7 +31,7 @@ export function AudioSettings({
           onChange={(e) => onChange({ prepVoiceEnabled: e.target.checked })}
           className="h-5 w-5 rounded border-zinc-600 bg-zinc-900"
         />
-        “Get set” on prep
+        Prep: say Get set
       </label>
       <label className="flex items-center gap-3 font-ui text-sm text-white/80">
         <input

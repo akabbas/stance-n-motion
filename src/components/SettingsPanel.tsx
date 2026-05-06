@@ -104,9 +104,9 @@ export function SettingsPanel({
           )}
 
           <p className="rounded-lg border border-red-900/30 bg-black/30 px-3 py-2 font-ui text-xs leading-relaxed text-white/65">
-            Drill time counts only while you are in hold or move. Get set, mat
-            resets, and walking back do not eat your budget — use breaks to
-            recover like you are stepping to the mat again.
+            The drill clock runs only in hold and move. Prep, mat resets, and
+            walking back are free. Treat the break like you are resetting to the
+            middle of the mat.
           </p>
 
           <div className="grid gap-4 sm:grid-cols-2">
@@ -152,9 +152,10 @@ export function SettingsPanel({
             />
           </div>
           <p className="font-ui text-xs text-white/50">
-            Break length is random between min and max (e.g. 8–12s). After that
-            much continuous hold+move work, you get a mat reset; raise “max work”
-            when you can stay in stance longer than a minute straight.
+            Break length picks a random time between min and max (example: 8 to
+            12 seconds). After that much continuous hold and move work you get
+            a mat reset. Bump “max work” once you can live in stance past a
+            minute without folding.
           </p>
 
           <div>

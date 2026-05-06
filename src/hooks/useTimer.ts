@@ -252,7 +252,7 @@ export function useTimer(
     st.phaseDurationMs = ms
     st.phaseEndTime = performance.now() + ms
     st.techniqueLabel =
-      'Mat reset — walk back, breathe; next block starts after the break'
+      'Mat reset. Walk it back and breathe. Next block picks up after the break.'
     st.lastFrameForDrill = null
     onCueRef.current({ type: 'matBreak' })
     pushSnapshot()
